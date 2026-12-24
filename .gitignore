@@ -8,3 +8,4 @@ result-*
 !.env.example
 worker/node_modules/
 worker/.wrangler/
+worker/.alchemy/
