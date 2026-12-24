@@ -12,11 +12,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: worker-deploy-${{ github.ref }}
+  group: worker-deploy-prod
   cancel-in-progress: false
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
@@ -34,6 +35,12 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
 
       - name: Deploy to Cloudflare Workers
         run: npx alchemy deploy --stage prod --yes

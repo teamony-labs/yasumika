@@ -1,6 +1,7 @@
 import * as Cloudflare from "@alchemy.run/cloudflare";
 import * as Alchemy from "alchemy";
 import { adopt } from "alchemy/AdoptPolicy";
+import { protect } from "alchemy/RemovalPolicy";
 import * as Effect from "effect/Effect";
 
 export default Alchemy.Stack(
@@ -12,7 +13,7 @@ export default Alchemy.Stack(
 	Effect.gen(function* () {
 		const kv = yield* Cloudflare.KV.Namespace("CalendarKv", {
 			title: "CALENDAR_KV",
-		}).pipe(adopt(true));
+		}).pipe(adopt(true), protect());
 
 		const worker = yield* Cloudflare.Worker("Worker", {
 			name: "yasumi-calendar",
